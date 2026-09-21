@@ -309,6 +309,7 @@ def select_stand(
     occupancy_start: datetime,
     occupancy_end: datetime,
     scheduled_arrival: datetime,
+    scheduled_departure: datetime,
     contact_gates,
     remote_stands,
     existing_allocations
@@ -364,13 +365,22 @@ def select_stand(
         )
 
     if not candidates:
-        return None
+     return None
+
+    candidates = [
+     candidate
+     for candidate in candidates
+     if candidate["available_at"] <= scheduled_departure
+]
+
+    if not candidates:
+     return None
 
     candidates.sort(
-        key=lambda candidate: (
-            candidate["available_at"],
-            0 if candidate["stand_type"] == "Contact Gate" else 1
-        )
+      key=lambda candidate: (
+        candidate["available_at"],
+        0 if candidate["stand_type"] == "Contact Gate" else 1
+       )
     )
 
     selected = candidates[0]
@@ -393,18 +403,24 @@ def create_stand_allocation(
     flight,
     selected_stand
 ):
+    allocation_status = (
+        "Waiting for Stand"
+        if selected_stand["waiting_minutes"] > 0
+        else "Allocated"
+    )
+
+    occupancy_start = (
+        selected_stand["available_at"]
+        if allocation_status == "Waiting for Stand"
+        else flight.scheduled_arrival - timedelta(minutes=15)
+    )
+
     allocation = StandAllocation(
         flight_id=flight.id,
         stand_code=selected_stand["stand_code"],
         stand_type=selected_stand["stand_type"],
-        allocation_status=(
-            "Waiting for Stand"
-            if selected_stand["waiting_minutes"] > 0
-            else "Allocated"
-        ),
-        occupancy_start=(
-            flight.scheduled_arrival - timedelta(minutes=15)
-        ),
+        allocation_status=allocation_status,
+        occupancy_start=occupancy_start,
         occupancy_end=(
             flight.scheduled_departure + timedelta(minutes=15)
         )
