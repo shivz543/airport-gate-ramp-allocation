@@ -247,7 +247,7 @@ Purpose:
 
 Returns all flights and their allocation information.
 
-This API is planned for the flight dashboard.
+This API is implemented and used by the frontend Flights page.
 
 ---
 
@@ -261,7 +261,7 @@ Purpose:
 
 Returns one flight and its allocation information.
 
-This API is planned for viewing the details of an individual flight.
+This API is implemented and available for retrieving an individual flight and its allocation information.
 
 ---
 
@@ -378,7 +378,9 @@ The allocation endpoint currently supports:
 - Bus allocation
 - Partial bus allocation
 
-### Planned / Remaining
+### Implementation Status
+
+The following API areas are implemented and integrated in the current POC:
 
 - GET /api/flights
 - GET /api/flights/{flight_id}

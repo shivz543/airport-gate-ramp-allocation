@@ -265,3 +265,9 @@ Actual aircraft movement and operational delays are outside the current POC.
 The POC uses a single Admin role for protected administrative operations.
 
 More detailed role-based access control can be added in a future version if required.
+
+---
+
+## Implementation Status
+
+The business rules documented here are the rules implemented by the current POC allocation service.

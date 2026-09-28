@@ -87,7 +87,7 @@ Current flight router handles:
 - Flight allocation
 - Flight-related API requests
 
-Future routers will handle administrative master-data operations.
+Administrative master-data operations are handled by the admin router.
 
 ### schemas
 
@@ -392,7 +392,9 @@ The current backend implementation includes:
 - Bus allocation records
 - Remote stand allocation flow
 
-Authentication, administrative APIs, frontend, and formal automated test execution are planned parts of the remaining implementation.
+Authentication, administrative APIs, frontend integration, and automated backend tests are implemented in the current POC.
+
+The completed POC has been integrated and demonstrated end-to-end.
 
 ---
 
