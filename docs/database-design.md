@@ -373,3 +373,9 @@ The current POC uses:
 Base.metadata.create_all(bind=engine)
 
 Database migrations such as Alembic are not currently part of the POC.
+
+---
+
+## Implementation Status
+
+The six database tables and constraints documented here are implemented in the current POC using SQLAlchemy models and PostgreSQL.

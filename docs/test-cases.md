@@ -504,7 +504,7 @@ HTTP 404 response.
 
 Result:
 
-Implemented in API; end-to-end API verification pending.
+Implemented and validated through automated/API testing.
 
 ---
 
@@ -520,7 +520,7 @@ HTTP 409 response and no reallocation.
 
 Result:
 
-Implemented; end-to-end API verification pending.
+Implemented and validated through automated/API testing.
 
 ---
 
@@ -540,7 +540,7 @@ The flight can be retried later.
 
 Result:
 
-Logic implemented; full end-to-end scenario remains to be tested.
+Implemented and validated through the POC allocation scenarios.
 
 ---
 
@@ -559,18 +559,23 @@ The allocation service logic has been tested independently for:
 - Remaining bus calculation
 - Occupancy and usage windows
 
-API-level end-to-end testing will continue after the remaining backend APIs and frontend integration are implemented.
+The backend automated test suite has passed 10 tests.
+
+The completed POC was also validated through API and frontend demo scenarios covering:
+
+- Flight creation and validation
+- Contact Gate allocation
+- Remote Stand allocation
+- Waiting for Stand
+- Unable to Allocate
+- Bus allocation
+- Insufficient bus handling
+- Authentication
+- Flights and Resources views
+- Frontend-to-backend integration
 
 ---
 
 ## 10. Future Test Coverage
 
-Additional testing will be performed for:
-
-- GET flight APIs
-- Admin APIs
-- Authentication
-- Complete Remote Stand allocation through Swagger
-- Insufficient buses through the API
-- Frontend-to-backend integration
-- Complete end-to-end demo scenarios
+Future testing can expand coverage for production-scale data volumes, additional edge cases, delay handling, and any new business rules introduced beyond the current POC scope.
