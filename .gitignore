@@ -47,4 +47,17 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+# Environment configuration and secrets
+.env
+.env.*
+
+# Keep the example configuration shareable
+!.env.example
+
+# Python virtual environments
+.venv/
+
+# Python cache and test artifacts
+__pycache__/
+.pytest_cache/
 
